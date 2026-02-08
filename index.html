@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoodie Space</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300&display=swap">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300&display=swap");
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to right, #000000, #2a2a2a);
+            font-family: "Quicksand", sans-serif;
+            margin: 0;
+        }
+
+        .profile-card {
+            width: 200px;
+            height: 200px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 50%;
+            box-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.2),
+                0 0 10px rgba(255, 255, 255, 0.1),
+                inset 0 0 20px rgba(255, 255, 255, 0.05);
+            transition: 0.6s;
+            position: relative;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 55%;
+            background: linear-gradient(45deg, 
+                rgba(255, 255, 255, 0.1), 
+                rgba(192, 192, 192, 0.3), 
+                rgba(255, 255, 255, 0.1));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.6s;
+        }
+
+        .profile-card:hover {
+            display: flex;
+            flex-direction: column;
+            border-radius: 10px;
+            height: 300px;
+            box-shadow: 
+                0 0 15px rgba(255, 255, 255, 0.4),
+                0 0 30px rgba(192, 192, 192, 0.3),
+                0 0 45px rgba(255, 255, 255, 0.2),
+                inset 0 0 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-card:hover::before {
+            opacity: 1;
+            border-radius: 15px;
+        }
+
+        .profile-card:hover img {
+            transform: translateY(-60px);
+            box-shadow: 
+                0 5px 15px rgba(0, 0, 0, 0.3),
+                0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .profile-card img {
+            width: 100%;
+            height: 100%;
+            transition: 0.6s;
+            z-index: 10;
+            position: relative;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 50%;
+            box-shadow: 0 0 22px rgba(51, 51, 51, 0.2);
+            transition: 0.6s;
+        }
+
+        .profile-card:hover img {
+            border-radius: 10px;
+        }
+
+        .caption {
+            text-align: center;
+            transform: translateY(-70px);
+            opacity: 0;
+            transition: 0.6s;
+        }
+
+        .profile-card:hover .caption {
+            opacity: 1;
+            transform: translateY(-25px);
+        }
+
+        .caption h3 {
+            font-size: 32px;
+            font-weight: 600;
+            margin: 0;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .caption p {
+            position: relative;
+            display: flex;
+            width: 100%;
+            justify-content: center;
+            font-size: 15px;
+            color: #0c52a1;
+            margin: 0;
+            margin-bottom: 15px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-links {
+            display: flex;
+            width: 100%;
+            justify-content: space-around;
+            position: relative;
+            top: -15px;
+        }
+
+        .social-links a {
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.1);
+        }
+
+        @media only screen and (max-width: 700px) {
+            .profile-card {
+                margin-top: 45px;
+            }
+        }
+
+        /* Botón flotante MUSICA - Solo el símbolo con sombra, sin círculo */
+        #music-toggle {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: none; /* Fondo completamente eliminado */
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 40px; /* Tamaño más grande para el símbolo */
+            padding: 0;
+            margin: 0;
+            width: auto; /* Ancho automático según contenido */
+            height: auto; /* Alto automático según contenido */
+            /* Sombra aplicada directamente al texto/símbolo */
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.5),
+                0 0 10px rgba(255, 255, 255, 0.3),
+                0 0 15px rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Efecto al pasar el mouse */
+        #music-toggle:hover {
+            text-shadow: 
+                0 0 10px rgba(255, 255, 255, 0.8),
+                0 0 20px rgba(255, 255, 255, 0.6),
+                0 0 30px rgba(255, 255, 255, 0.4);
+            transform: scale(1.1);
+        }
+
+        /* Efecto al hacer clic */
+        #music-toggle:active {
+            transform: scale(0.9);
+            text-shadow: 
+                0 0 3px rgba(255, 255, 255, 0.4),
+                0 0 6px rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-card">
+        <div class="img">
+            <img src="https://xatimg.com/image/ZB3k5AQWibjD.png" oncontextmenu="return false" alt="Saaim Khan">
+        </div>
+        <div class="caption">
+            <h3>Ho͝odē</h3>
+            <p>𝗠𝘆 𝗲𝘅𝗽𝗲𝗰𝘁𝗮𝘁𝗶𝗼𝗻𝘀 𝘄𝗲𝗿𝗲 𝗵𝗶𝗴𝗵.</p>
+            <div class="social-links">
+                <a href="https://i.imgur.com/xT5hfPG.jpeg" target="_blank">
+                    <lottie-player src="https://lottie.host/8d8a4a61-e3f4-49d9-96bf-2d80c9a6da23/bVCH9Z4E5v.json" background="transparent" speed="1" style="width: 60px; height: 60px;" loop autoplay></lottie-player>
+                </a>
+                <a href="https://discord.com/@malditaternura" target="_blank">
+                    <lottie-player src="https://lottie.host/e3c220a6-c41b-4cc7-8297-d0f3b63365ef/RwfNMi6z7y.json" speed="1" style="width: 60px; height: 60px;" loop autoplay></lottie-player>
+                </a>
+                <a href="https://i.imgur.com/Gc8VhAx.jpeg" target="_blank">
+                    <lottie-player src="https://lottie.host/a6a0b407-5fb0-4a96-9273-2ac5c0abc62e/6pdDrEe9ii.json" background="transparent" speed="1" style="width: 60px; height: 60px;" loop autoplay></lottie-player>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón flotante -->
+    <button id="music-toggle">🔇</button>
+    
+    <!-- Reproductor oculto -->
+    <audio id="bg-music" loop>
+        <source src="hoodie.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        const toggleBtn = document.getElementById('music-toggle');
+        let isPlaying = false;
+
+        // Intentar autoplay (puede fallar)
+        music.play().then(() => {
+            isPlaying = true;
+            toggleBtn.textContent = '❚❚';
+        }).catch(() => {
+            isPlaying = false;
+            toggleBtn.textContent = '▶';
+        });
+
+        // Control manual
+        toggleBtn.addEventListener('click', () => {
+            isPlaying ? music.pause() : music.play();
+            isPlaying = !isPlaying;
+            toggleBtn.textContent = isPlaying ? '❚❚' : '▶';
+        });
+    </script>
+
+<script>
+// Script de protección contra inspección de código
+    
+// 1. Deshabilitar clic derecho
+document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+});
+
+// 2. Deshabilitar teclas de acceso
+document.addEventListener('keydown', function(e) {
+    // Ctrl+U (Ver código fuente)
+    if (e.ctrlKey && e.keyCode === 85) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Ctrl+S (Guardar página)
+    if (e.ctrlKey && e.keyCode === 83) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Ctrl+Shift+I (Abrir DevTools)
+    if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Ctrl+Shift+J (Abrir consola)
+    if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Ctrl+Shift+C (Selector de elementos)
+    if (e.ctrlKey && e.shiftKey && e.keyCode === 67) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // F12 (Herramientas de desarrollo)
+    if (e.keyCode === 123) {
+        e.preventDefault();
+        return false;
+    }
+});
+
+// 3. Detectar apertura de DevTools mediante intervalos
+(function() {
+    var devtools = { open: false };
+    var threshold = 160; // Umbral en píxeles
+    
+    var emitEvent = function(state) {
+        if (devtools.open !== state) {
+            devtools.open = state;
+            if (state) {
+                // Redirigir o mostrar contenido falso cuando abren DevTools
+                document.body.innerHTML = '<h1 style="color:white;text-align:center;margin-top:100px;">Acceso denegado</h1>';
+                document.body.style.backgroundColor = 'black';
+            }
+        }
+    };
+    
+    setInterval(function() {
+        var widthThreshold = window.outerWidth - window.innerWidth > threshold;
+        var heightThreshold = window.outerHeight - window.innerHeight > threshold;
+        
+        if ((widthThreshold || heightThreshold) && !window.screenLeft && !window.screenTop) {
+            emitEvent(true);
+        } else {
+            emitEvent(false);
+        }
+    }, 500);
+})();
+
+// 4. Protección adicional para Chrome DevTools
+(function() {
+    var element = new Image();
+    var devtoolsOpen = false;
+    Object.defineProperty(element, 'id', {
+        get: function() {
+            devtoolsOpen = true;
+            document.body.innerHTML = '<h1 style="color:white;text-align:center;margin-top:100px;">Acceso denegado</h1>';
+            document.body.style.backgroundColor = 'black';
+        }
+    });
+    
+    console.log('%c', element);
+    
+    setInterval(function() {
+        devtoolsOpen = false;
+        console.log('%c', element);
+        console.clear();
+        if (devtoolsOpen) {
+            document.body.innerHTML = '<h1 style="color:white;text-align:center;margin-top:100px;">Acceso denegado</h1>';
+            document.body.style.backgroundColor = 'black';
+        }
+    }, 1000);
+})();
+
+// 5. Bloquear atajos de teclado adicionales
+document.addEventListener('keydown', function(e) {
+    // Alt+Shift+I (Firefox DevTools)
+    if (e.altKey && e.shiftKey && e.keyCode === 73) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Cmd+Alt+I (Mac Chrome)
+    if ((e.metaKey || e.ctrlKey) && e.altKey && e.keyCode === 73) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Cmd+Alt+J (Mac Chrome Console)
+    if ((e.metaKey || e.ctrlKey) && e.altKey && e.keyCode === 74) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Cmd+Alt+C (Mac Chrome Inspector)
+    if ((e.metaKey || e.ctrlKey) && e.altKey && e.keyCode === 67) {
+        e.preventDefault();
+        return false;
+    }
+    
+    // Shift+F10 (Menú contextual)
+    if (e.shiftKey && e.keyCode === 121) {
+        e.preventDefault();
+        return false;
+    }
+});
+</script>
+
+</body>
+</html>
